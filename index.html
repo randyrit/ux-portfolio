@@ -208,7 +208,13 @@
       .nav__mobile-menu {
         display: flex;
         position: fixed;
-        inset: 0;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        padding: calc(var(--nav-height) + 24px) 24px 40px;
+        overflow-y: auto;
         background: rgba(10, 10, 10, 0.98);
         backdrop-filter: blur(40px);
         -webkit-backdrop-filter: blur(40px);
@@ -1793,15 +1799,17 @@
       <span></span>
     </button>
 
-    <ul class="nav__mobile-menu" id="mobileMenu">
-      <li><a href="#projects" class="nav__mobile-link">Projects</a></li>
-      <li><a href="#ai" class="nav__mobile-link">AI</a></li>
-      <li><a href="#leadership" class="nav__mobile-link">Leadership</a></li>
-      <li><a href="#about" class="nav__mobile-link">About Me</a></li>
-      <li><a href="#contact" class="nav__mobile-link">Contact</a></li>
-      <li><a href="Ritprasert_ProductDesigner.pdf" class="nav__mobile-link" download>Resume</a></li>
-    </ul>
   </nav>
+
+  <!-- Full-page mobile menu (kept outside .nav: its backdrop-filter would otherwise trap position:fixed to the 72px bar) -->
+  <ul class="nav__mobile-menu" id="mobileMenu">
+    <li><a href="#projects" class="nav__mobile-link">Projects</a></li>
+    <li><a href="#ai" class="nav__mobile-link">AI</a></li>
+    <li><a href="#leadership" class="nav__mobile-link">Leadership</a></li>
+    <li><a href="#about" class="nav__mobile-link">About Me</a></li>
+    <li><a href="#contact" class="nav__mobile-link">Contact</a></li>
+    <li><a href="Ritprasert_ProductDesigner.pdf" class="nav__mobile-link" download>Resume</a></li>
+  </ul>
 
   <!-- Hero -->
   <section class="hero">
@@ -2181,6 +2189,11 @@
       hamburger.classList.toggle('active');
       hamburger.setAttribute('aria-expanded', isOpen);
       document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    // Close mobile menu on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) hamburger.click();
     });
 
     // Close mobile menu on link click
