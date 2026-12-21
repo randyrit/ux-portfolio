@@ -209,7 +209,13 @@
       .nav__mobile-menu {
         display: flex;
         position: fixed;
-        inset: 0;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        padding: calc(var(--nav-height) + 24px) 24px 40px;
+        overflow-y: auto;
         background: rgba(13, 13, 20, 0.98);
         backdrop-filter: blur(40px);
         -webkit-backdrop-filter: blur(40px);
@@ -1246,12 +1252,14 @@
       <span></span>
     </button>
 
-    <ul class="nav__mobile-menu" id="mobileMenu">
-      <li><a href="../index.html" class="nav__mobile-link">All Projects</a></li>
-      <li><a href="../index.html#leadership" class="nav__mobile-link">Leadership</a></li>
-      <li><a href="../index.html#about" class="nav__mobile-link">About Me</a></li>
-    </ul>
   </nav>
+
+  <!-- Full-page mobile menu (outside .nav: its backdrop-filter would trap position:fixed to the nav bar) -->
+  <ul class="nav__mobile-menu" id="mobileMenu">
+    <li><a href="../index.html" class="nav__mobile-link">All Projects</a></li>
+    <li><a href="../index.html#leadership" class="nav__mobile-link">Leadership</a></li>
+    <li><a href="../index.html#about" class="nav__mobile-link">About Me</a></li>
+  </ul>
 
   <!-- ==================== HERO ==================== -->
   <section class="cs-hero">
